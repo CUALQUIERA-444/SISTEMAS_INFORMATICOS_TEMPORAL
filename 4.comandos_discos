@@ -1,0 +1,49 @@
+============================================================
+       TEORÍA Y GESTIÓN DE DISCOS (RESUMEN EXAMEN)
+============================================================
+
+1. INSPECCIÓN Y VISUALIZACIÓN
+------------------------------------------------------------
+lsblk        -> Listar dispositivos (discos/particiones).
+lsblk -f     -> Ver sistemas de archivos (ext4, vfat, etc.).
+df -h        -> Espacio libre en formato legible (GB/MB).
+free -h      -> Estado de la memoria RAM y Swap.
+
+2. HERRAMIENTAS DE PARTICIONADO
+------------------------------------------------------------
+FDISK (Interactivo):
+  sudo fdisk /dev/sdb
+  - n: Nueva partición.
+  - d: Borrar partición.
+  - p: Listar particiones.
+  - t: Cambiar tipo (ID).
+  - w: Escribir cambios y salir.
+
+PARTED (Comandos directos):
+  sudo parted /dev/sdb mklabel msdos -> Crear tabla MBR.
+  sudo parted /dev/sdb mkpart primary [formato] [inicio] [fin]
+
+3. FORMATEO (MKFS) - ¡IMPORTANTE!
+------------------------------------------------------------
+fdisk/parted solo crean la "caja", mkfs crea el contenido:
+  sudo mkfs.vfat /dev/sdb1  -> Formatear en FAT32.
+  sudo mkfs.ext4 /dev/sdb2  -> Formatear en EXT4.
+  sudo mkfs.ntfs /dev/sdb3  -> Formatear en NTFS.
+
+4. MONTAJE FINAL
+------------------------------------------------------------
+Primero crear la carpeta, luego montar:
+  mkdir -p ~/disco1
+  sudo mount /dev/sdb1 ~/disco1
+
+Para verificar montaje y tipo:
+  df -hT
+
+5. DIFERENCIAS CLAVE
+------------------------------------------------------------
+* MBR: Límite 4 particiones primarias (o 3 + 1 extendida).
+* GPT: Formato moderno para discos de más de 2TB.
+* vfat (ID b): Compatible con Windows/Linux.
+* NTFS (ID 7): Estándar de Windows moderno.
+* EXT4: Estándar nativo de Linux.
+============================================================

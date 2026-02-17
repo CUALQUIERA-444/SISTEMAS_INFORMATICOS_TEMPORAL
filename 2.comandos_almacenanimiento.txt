@@ -1,0 +1,48 @@
+============================================================
+       GUÍA RÁPIDA: ALMACENAMIENTO Y DISCOS (LINUX)
+============================================================
+
+1. INSPECCIÓN INICIAL
+------------------------------------------------------------
+lsblk          -> Ver discos, particiones y tamaños (árbol).
+lsblk -f       -> Ver formatos (ext4, vfat, ntfs) y UUID.
+df -h          -> Ver espacio libre y puntos de montaje.
+sudo fdisk -l  -> Listado detallado de todas las tablas.
+
+2. PARTICIONADO CON PARTED (Modo Directo)
+------------------------------------------------------------
+sudo parted /dev/sdb mklabel msdos      -> Crear tabla MBR.
+sudo parted /dev/sdb mkpart primary fat32 1MiB 1000MiB
+sudo parted /dev/sdb mkpart primary ext4 1000MiB 1500MiB
+sudo parted /dev/sdb mkpart primary ext4 1500MiB 2000MiB
+
+3. FORMATEO (CREAR SISTEMA DE ARCHIVOS)
+------------------------------------------------------------
+sudo mkfs.vfat /dev/sdb1    -> Formato FAT32 (Universal).
+sudo mkfs.ext4 /dev/sdb2    -> Formato Linux nativo.
+sudo mkfs.ntfs /dev/sdb3    -> Formato Windows (NTFS).
+
+4. GESTIÓN INTERACTIVA CON FDISK
+------------------------------------------------------------
+Entrar: sudo fdisk /dev/sdb
+Comandos internos:
+  n -> Nueva partición.
+  d -> Borrar partición (pide el número).
+  t -> Cambiar ID de tipo (7: NTFS, b: FAT32, 83: Linux).
+  p -> Ver tabla actual antes de guardar.
+  w -> GUARDAR cambios y salir.
+  q -> Salir SIN guardar.
+
+5. MONTAJE DE UNIDADES
+------------------------------------------------------------
+1. Crear carpeta: mkdir -p ~/disco1
+2. Montar:        sudo mount /dev/sdb1 ~/disco1
+3. Desmontar:     sudo umount ~/disco1
+
+6. TRUCOS PARA EL EXAMEN (TERMINAL)
+------------------------------------------------------------
+* Si el disco no cambia tras particionar: sudo partprobe /dev/sdb
+* Forzar lectura de tabla: sudo hdparm -z /dev/sdb
+* Ver tipos de sistema de archivos montados: df -Th
+
+============================================================

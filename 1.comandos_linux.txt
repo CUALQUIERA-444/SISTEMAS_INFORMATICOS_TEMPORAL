@@ -1,0 +1,74 @@
+==================================================
+       RESUMEN DE COMANDOS LINUX PARA EXAMEN
+==================================================
+
+1. ESTRUCTURA Y SUPERUSUARIO
+--------------------------------------------------
+* Sintaxis: Comando + [Opciones] + [Argumentos]
+* sudo: Ejecuta un comando como root.
+* sudo -i: Entra en modo superusuario permanentemente.
+
+2. SECUENCIAS DE ESCAPE Y REDIRECCIONES
+--------------------------------------------------
+* | (Pipe): Pasa el resultado de un comando a otro (ej. ls | grep "doc").
+* &&: Ejecuta el segundo comando solo si el primero tiene éxito.
+* >: Guarda el resultado en un archivo (borra lo anterior).
+* >>: Añade el resultado al final de un archivo sin borrar.
+* 2>: Redirecciona errores (ej. shutdown 2> error.log).
+
+3. COMODINES (WILD CARDS)
+--------------------------------------------------
+* *: Sustituye cualquier cadena de caracteres.
+* ?: Sustituye un solo carácter.
+
+4. GESTIÓN DE DISCOS (ALMACENAMIENTO)
+--------------------------------------------------
+* lsblk: Muestra discos y particiones en forma de árbol.
+* lsblk -f: Muestra los sistemas de archivos (vfat, ext4, ntfs).
+* df -h: Espacio libre en disco en formato humano (GB/MB).
+* fdisk /dev/sdb: Editor de particiones interactivo.
+    - n: Nueva partición.
+    - d: Borrar partición.
+    - t: Cambiar tipo (b para FAT32, 7 para NTFS).
+    - w: Guardar y salir.
+* parted /dev/sdb: Editor de particiones avanzado.
+    - mklabel msdos: Crea tabla de particiones.
+    - mkpart primary [tipo] [inicio] [fin]: Crea partición.
+* mkfs.vfat /dev/sdb1: Formatea en FAT32.
+* mkfs.ntfs /dev/sdb2: Formatea en NTFS.
+* mount /dev/sdb1 /ruta: Monta la unidad en una carpeta.
+
+5. FILTROS Y PROCESAMIENTO
+--------------------------------------------------
+* grep "texto" archivo: Busca una palabra.
+* grep -i: Busca ignorando mayúsculas/minúsculas.
+* head -n X: Muestra las primeras X líneas.
+* tail -n X: Muestra las últimas X líneas.
+* wc -l: Cuenta las líneas de un archivo.
+* cut -d ':' -f 1: Corta por delimitador (ej. extrae usuarios de /etc/passwd).
+* sort: Ordena alfabéticamente.
+* tr -d '\n': Borra saltos de línea.
+
+6. COMPRESIÓN (TAR, GZIP)
+--------------------------------------------------
+* tar -cvf archivo.tar /carpeta: Empaqueta.
+* tar -xvf archivo.tar: Desempaqueta.
+* gzip archivo: Comprime a .gz.
+* gunzip archivo.gz: Descomprime .gz.
+* tar -czvf archivo.tar.gz /carpeta: Empaqueta y comprime a la vez.
+
+7. INFORMACIÓN DEL SISTEMA
+--------------------------------------------------
+* free -h: Memoria RAM usada y libre.
+* uname -a: Información del kernel y sistema.
+* ip a: Ver dirección IP.
+* hostname: Nombre de la máquina.
+* who / users: Usuarios conectados actualmente.
+
+8. ATAJOS DE TERMINAL (TTY)
+--------------------------------------------------
+* CTRL + ALT + F1: Consola virtual 1 (Apuntes).
+* CTRL + ALT + F2: Consola virtual 2 (Examen).
+* clear: Limpia la pantalla.
+* history: Historial de comandos usados.
+==================================================

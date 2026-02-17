@@ -1,0 +1,48 @@
+============================================================
+       GUÍA: INFORMACIÓN DEL SISTEMA Y USUARIOS
+============================================================
+
+1. GESTIÓN DE SESIÓN Y AYUDA
+------------------------------------------------------------
+logout / exit  -> Cerrar la sesión actual.
+clear          -> Limpiar la pantalla de la terminal.
+man [comando]  -> Ver el manual completo de un comando.
+whatis [com]   -> Descripción breve (una línea) de un comando.
+help [comando] -> Ayuda rápida para comandos internos.
+
+2. INFORMACIÓN DEL SISTEMA
+------------------------------------------------------------
+hostname       -> Muestra el nombre de la máquina.
+uname -a       -> Versión del kernel y arquitectura.
+uptime         -> Tiempo que lleva encendida la máquina.
+date           -> Fecha y hora del sistema.
+cal            -> Muestra un calendario en la terminal.
+lshw           -> Listado del hardware (procesador, RAM, etc.).
+
+3. USUARIOS Y SEGURIDAD
+------------------------------------------------------------
+who            -> Quién está conectado ahora mismo.
+users          -> Lista simple de usuarios conectados.
+w              -> Qué está haciendo cada usuario.
+last           -> Historial de los últimos inicios de sesión.
+sudo -i        -> Convertirse en superusuario (root).
+
+4. APAGADO Y REINICIO (Requieren sudo)
+------------------------------------------------------------
+sudo reboot             -> Reiniciar la máquina.
+sudo poweroff           -> Apagar la máquina.
+sudo shutdown -h now    -> Apagar inmediatamente.
+sudo shutdown +10       -> Apagar en 10 minutos.
+
+5. TRUCOS DE ENTORNO Y COMANDOS
+------------------------------------------------------------
+env / printenv -> Ver variables de entorno (como el PATH).
+history        -> Ver todos los comandos que has escrito.
+!n             -> Ejecuta el comando número 'n' del historial.
+echo "texto"   -> Imprime un mensaje en pantalla.
+
+6. REDIRECCIÓN DE ERRORES (IMPORTANTE)
+------------------------------------------------------------
+comando 2> error.log  -> Si el comando falla, el error se guarda
+                         en el archivo en lugar de salir en pantalla.
+============================================================

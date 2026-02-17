@@ -1,0 +1,47 @@
+============================================================
+       GUÍA RÁPIDA: FILTROS Y PROCESAMIENTO DE TEXTO
+============================================================
+
+1. VISUALIZACIÓN PAGINADA
+------------------------------------------------------------
+ls /etc | more       -> Ver contenido página a página.
+ls /dev | less       -> Ver contenido con navegación (flechas).
+
+2. BUSQUEDA CON GREP
+------------------------------------------------------------
+grep "texto" archivo      -> Buscar líneas que contienen "texto".
+grep -v "texto" archivo   -> Mostrar líneas que NO contienen "texto".
+grep "^root" /etc/passwd  -> Buscar líneas que EMPIEZAN por "root".
+grep "/bin/bash$" archivo -> Buscar líneas que TERMINAN en "/bin/bash".
+
+3. CONTEO Y ESTADÍSTICAS (WC)
+------------------------------------------------------------
+wc -l archivo        -> Contar cuántas LÍNEAS tiene.
+wc -w archivo        -> Contar cuántas PALABRAS tiene.
+wc -c archivo        -> Contar cuántos CARACTERES tiene.
+
+4. EXTRACCIÓN DE COLUMNAS (CUT)
+------------------------------------------------------------
+cut -d ':' -f 1 archivo   -> Cortar por delimitador ':' y ver columna 1.
+cut -c 1-5 archivo        -> Ver solo los caracteres del 1 al 5.
+
+5. ORDENACIÓN Y LIMPIEZA
+------------------------------------------------------------
+sort archivo              -> Ordenar alfabéticamente.
+sort -r archivo           -> Ordenar en orden inverso (Z-A).
+sort -t ':' -k 3 -n arch  -> Ordenar por la columna 3 numéricamente.
+tr -d '\n'                -> Borrar saltos de línea (unir todo en una fila).
+tr 'a' 'A'                -> Sustituir letras (minúsculas a mayúsculas).
+
+6. COMBINACIONES ÚTILES (PIPES)
+------------------------------------------------------------
+cat /etc/passwd | cut -d ':' -f 1 | sort
+   -> Listar usuarios, extraer nombre y ordenarlos.
+
+grep "/home/" /etc/passwd | wc -l
+   -> Contar cuántos usuarios reales (con home) hay en el sistema.
+
+ls -l | grep "^d" | wc -l
+   -> Contar cuántos DIRECTORIOS hay en la carpeta actual.
+
+============================================================

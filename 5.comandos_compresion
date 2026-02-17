@@ -1,0 +1,38 @@
+============================================================
+       GUÍA RÁPIDA: COMPRESIÓN Y EMPAQUETADO
+============================================================
+
+1. CONCEPTOS BÁSICOS
+------------------------------------------------------------
+Empaquetar (tar): Unir muchos archivos en uno solo (sin comprimir).
+Comprimir (gzip/bzip2): Reducir el tamaño de un archivo.
+
+2. MANEJO DE TAR (EMPAQUETAR)
+------------------------------------------------------------
+tar -cvf archivo.tar /carpeta   -> CREAR un paquete (.c: create, -v: verbose).
+tar -xvf archivo.tar           -> EXTRAER un paquete (-x: extract).
+tar -tf archivo.tar            -> LISTAR contenido sin extraer.
+
+3. COMPRESIÓN GZIP (.gz) - Rápida
+------------------------------------------------------------
+gzip archivo                   -> Comprime el archivo y le añade .gz.
+gzip -d archivo.gz             -> Descomprime el archivo (o usa 'gunzip').
+gzip -t archivo.gz             -> COMPROBAR si el archivo está corrupto.
+
+4. COMPRESIÓN BZIP2 (.bz2) - Mayor compresión
+------------------------------------------------------------
+bzip2 archivo                  -> Comprime el archivo a .bz2.
+bzip2 -d archivo.bz2           -> Descomprime (o usa 'bunzip2').
+
+5. COMBINACIONES (TODO EN UNO)
+------------------------------------------------------------
+tar -czvf archivo.tar.gz /dir  -> Empaqueta y comprime con GZIP.
+tar -cjvf archivo.tar.bz2 /dir -> Empaqueta y comprime con BZIP2.
+tar -xzvf archivo.tar.gz       -> Extrae un archivo comprimido .gz.
+
+6. RUTAS Y DIRECTORIOS
+------------------------------------------------------------
+mkdir -p /ruta/larga           -> Crear carpetas y subcarpetas de golpe.
+sudo chown usuario: /carpeta   -> Cambiar el dueño para no usar siempre sudo.
+
+============================================================
